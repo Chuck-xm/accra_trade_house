@@ -143,9 +143,11 @@ export function initCartPage() {
         Product subtotal: <strong>${money(result.order.data.subtotal)}</strong>
       </p>
       <div class="cart-success-actions">
-        <button type="button" class="button dark" id="success-desk">
+        <!-- Trade desk retained for future use.
+          <button type="button" class="button dark" id="success-desk">
           View my trade desk</button
-        ><a class="button outline" href="index.html#collections"
+        >
+          --><a class="button outline" href="index.html#collections"
           >Continue shopping</a
         >
       </div>`;

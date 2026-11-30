@@ -38,7 +38,23 @@
             height="692"
           />
         </a>
-        <form class="search" role="search" action="index.html" method="get">
+        <button
+          type="button"
+          class="mobile-search-toggle"
+          aria-label="Open search"
+          aria-expanded="false"
+          aria-controls="header-search"
+        >
+          <span data-icon="search"></span>
+          <span>Search</span>
+        </button>
+        <form
+          id="header-search"
+          class="search"
+          role="search"
+          action="index.html"
+          method="get"
+        >
           <label class="sr-only" for="search"
             >Search products and producers</label
           ><span data-icon="search"></span
@@ -65,13 +81,27 @@
             <span data-icon="heart"></span
             ><span class="action-label">Saved</span
             ><b id="saved-count">0</b></button
-          ><button
+          ><!-- Trade desk is temporarily disabled; keep for future use.
+<button
             class="icon-button"
             id="account-button"
             aria-label="My trade desk"
           >
             <span data-icon="user"></span
             ><span class="action-label">My trade desk</span>
+          </button>
+          -->
+        </div>
+        <div
+          class="header-account-actions"
+          role="group"
+          aria-label="Account access"
+        >
+          <button type="button" class="account-create" data-auth="create">
+            Create an account
+          </button>
+          <button type="button" class="account-sign-in" data-auth="signin">
+            Sign in
           </button>
         </div>
       </div>
@@ -84,9 +114,11 @@
           ><button data-modal="market">
             Friday Market <span class="tiny-tag">THIS MONTH</span></button
           ><a href="index.html#global">About GEPA</a
-          ><button class="nav-producer" data-modal="producer">
+          ><!-- Producer applications temporarily disabled; retained for later.
+<button class="nav-producer" data-modal="producer">
             Become a producer <span>＋</span>
           </button>
+-->
         </nav>
       </div>
       <div id="category-menu" class="category-menu wrap" hidden></div>
@@ -124,15 +156,26 @@
           <h4>Discover</h4>
           <a href="index.html#collections">Our marketplace</a
           ><button data-modal="market">Friday Market</button
-          ><a href="index.html#global">About GEPA</a>
+          ><a href="https://www.gepaghana.org/">About GEPA</a>
         </div>
         <div>
           <h4>Let’s do business</h4>
-          <button data-modal="producer">Become a producer</button
-          ><button data-modal="sourcing">Source from Ghana</button
-          ><button data-modal="stall">Apply for a market stall</button
-          ><button data-modal="contact">Contact the Trade House</button>
+          <!-- Producer applications temporarily disabled; retained for later.
+<button data-modal="producer">Become a producer</button
+          >
+--><button data-modal="sourcing">Source from Ghana</button
+          ><button data-modal="stall">Apply for a market stall</button>
         </div>
+        <div class="footer-contact-details">
+          <h4>Contact the Trade House</h4>
+          <p>
+            Inside Africa Trade House, Liberia Road<br />
+            Accra Central (Ambassadorial Enclave)<br />
+            Opposite Cedi House, next to the British Council
+          </p>
+          <p>Phone: To be confirmed</p>
+        </div>
+        <!-- Come say hello section retained for later.
         <div>
           <h4>Come say hello</h4>
           <p>Accra Trade House<br />Accra, Ghana</p>
@@ -145,6 +188,7 @@
             >
           </p>
         </div>
+        -->
       </div>
       <div class="wrap footer-bottom">
         <span>© 2026 Accra Trade House.</span

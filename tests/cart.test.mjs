@@ -180,7 +180,7 @@ await test("delivery requires an address and changing quantities preserves check
   assert.equal(element('#retail-checkout [name="address"]').required, false);
 });
 
-await test("demo checkout saves canonical order lines, clears the cart, and appears in the trade desk", () => {
+await test("demo checkout saves canonical order lines and clears the cart with trade desk inactive", () => {
   const form = element("#retail-checkout");
   form.values = {
     name: "Demo buyer",
@@ -203,9 +203,9 @@ await test("demo checkout saves canonical order lines, clears the cart, and appe
     element("#cart-success").innerHTML,
     /has not been sent to ATH or paid/,
   );
+  const previousModal = element("#modal-content").innerHTML;
   click({}, "success-desk");
-  assert.match(element("#modal-content").innerHTML, /Retail order/);
-  assert.match(element("#modal-content").innerHTML, /Handwoven Bolga basket/);
+  assert.equal(element("#modal-content").innerHTML, previousModal);
   emit("#retail-checkout", "submit", { preventDefault() {} });
   assert.equal(state.records.length, 1);
 });

@@ -5,6 +5,22 @@ export function closeCategoryMenu() {
     .setAttribute("aria-expanded", "false");
 }
 export function initNavigation() {
+  const searchToggle = document.querySelector(".mobile-search-toggle");
+  const searchForm = document.querySelector("#header-search");
+  let searchExpanded = false;
+  function setSearchExpanded(expanded) {
+    searchExpanded = expanded;
+    searchForm.classList.toggle("is-open", expanded);
+    searchToggle.setAttribute("aria-expanded", String(expanded));
+    searchToggle.setAttribute(
+      "aria-label",
+      expanded ? "Close search" : "Open search",
+    );
+  }
+  searchToggle.addEventListener("click", () => {
+    setSearchExpanded(!searchExpanded);
+    if (searchExpanded) document.querySelector("#search").focus();
+  });
   const button = document.querySelector("#categories-button");
   const menu = document.querySelector("#category-menu");
   button.setAttribute("aria-expanded", "false");
@@ -18,6 +34,12 @@ export function initNavigation() {
       closeCategoryMenu();
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeCategoryMenu();
+    if (event.key === "Escape") {
+      closeCategoryMenu();
+      if (searchExpanded) {
+        setSearchExpanded(false);
+        searchToggle.focus();
+      }
+    }
   });
 }
