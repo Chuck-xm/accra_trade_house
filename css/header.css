@@ -299,6 +299,30 @@
   min-height: 48px;
   font-size: 1rem;
 }
+.auth-password-field {
+  display: grid;
+  gap: 7px;
+}
+.auth-password-control {
+  position: relative;
+}
+.auth-password-control input {
+  padding-right: 52px;
+}
+.password-toggle {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  bottom: 2px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+}
+.password-toggle img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
 .auth-switch {
   font-size: 0.875rem;
   color: var(--muted);

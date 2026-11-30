@@ -16,7 +16,7 @@ Alternatively, open `index.html` with VS Code's Live Server extension using **Go
 
 ## Included flows
 
-- Three hero banners rotate every 7 seconds with an 800ms fade, manual banner selectors, and left/right navigation arrows. Rotation pauses during hero interaction, while the tab is hidden, or while a dialog is open; reduced-motion users start with autoplay paused. The supplied Accra Trade House billboard is shown without cropping.
+- Four supplied SVG hero banners rotate every 7 seconds with an 800ms fade, manual banner selectors, and left/right navigation arrows. Rotation pauses during hero interaction, while the tab is hidden, or while a dialog is open; reduced-motion users start with autoplay paused. The supplied Accra Trade House billboard is shown without cropping.
 - Search by product, producer, category, or region; category filtering; price/name sorting; load more products.
 - Dedicated product preview pages (`product.html?id=1`), saved products, retail cart actions, wholesale quote requests, and prototype account access forms. Product previews support direct links and refresh, with an explicit recovery screen for missing or invalid product IDs. Enquiry forms remain dialogs.
 - Create an account and Sign in buttons open separate preview forms. Password confirmation is validated, but credentials are never saved or sent. The trade desk entry points and initialisation are commented out, with the feature code retained for later.
