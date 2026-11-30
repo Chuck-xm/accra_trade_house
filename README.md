@@ -18,10 +18,11 @@ Alternatively, open `index.html` with VS Code's Live Server extension using **Go
 
 - Three hero banners rotate every 7 seconds with an 800ms fade, manual banner selectors, and left/right navigation arrows. Rotation pauses during hero interaction, while the tab is hidden, or while a dialog is open; reduced-motion users start with autoplay paused. The supplied Accra Trade House billboard is shown without cropping.
 - Search by product, producer, category, or region; category filtering; price/name sorting; load more products.
-- Dedicated product preview pages (`product.html?id=1`), saved products, retail cart actions, wholesale quote requests, and a local trade desk. Product previews support direct links and refresh, with an explicit recovery screen for missing or invalid product IDs. Enquiry forms remain dialogs.
+- Dedicated product preview pages (`product.html?id=1`), saved products, retail cart actions, wholesale quote requests, and prototype account access forms. Product previews support direct links and refresh, with an explicit recovery screen for missing or invalid product IDs. Enquiry forms remain dialogs.
+- Create an account and Sign in buttons open separate preview forms. Password confirmation is validated, but credentials are never saved or sent. The trade desk entry points and initialisation are commented out, with the feature code retained for later.
 - Retail cart (`cart.html`) with quantities from one product unit, line totals, a product subtotal, removal controls, and local persistence under `ath-cart`. The prototype accepts 1–99 of each product; wholesale minimums do not apply to retail orders.
 - Demo checkout saves a retail order and its item/price snapshot under `ath-records`, then clears the cart. Choose pickup or request delivery arrangements. No payment or live order is sent; delivery charges and applicable fees are not calculated.
-- Producer applications, sourcing briefs, visit requests, and Friday Market stall applications.
+- Sourcing briefs, visit requests, and Friday Market stall applications. Become a producer buttons and the application flow registration are commented out; the form module is retained for later.
 - Friday Market flyer opens once per tab session, dismissible with ×, Escape, or a backdrop click. Refreshing or navigating within the same tab does not show it again automatically. Navigation and footer buttons reopen it. If session storage is unavailable, it falls back to opening on each page load. The supplied artwork is displayed without cropping, without an additional full-size link.
 - Demo newsletter preference. Stall applications and the calendar module still use fixed prototype dates; the flyer is displayed as supplied, pending separate scheduling work.
 - Local persistence, validation, empty states, and a control to clear demo data under privacy information.
@@ -36,6 +37,7 @@ All products, producer businesses, prices, and profiles are illustrative. Reques
 - `js/features/product-page.js`: page rendering and listing details; `product-details.js`: product URL and query resolution.
 - `cart.html` / `cart.js` / `css/cart.css`: dedicated retail cart and local demo checkout.
 - `js/core/cart.js`: validated cart lines, retail quantities, and totals; `js/features/cart.js`: shared cart actions; `cart-page.js`: cart UI; `retail-orders.js`: local order snapshots.
+- `js/features/account-access.js`: account form previews; replace with Django authentication before enabling real accounts.
 - `js/components/product-card.js`: shared linked cards for the homepage and related products.
 - `index.css`: stylesheet entry point importing component styles.
 - `css/tokens.css`: shared brand palette sampled from the official logo. Green drives actions, red provides restrained accents, and gold highlights key content. Darker companion shades provide readable text and buttons; neutral surfaces keep the catalogue clear.
@@ -64,6 +66,6 @@ Fonts are DM Sans and Manrope, with Fraunces for hero headlines, from Google Fon
 
 ## Verification
 
-Twenty-two automated checks pass with `npm test`, covering direct product links, invalid IDs, page saving, retail quantities and totals, cart persistence and validation, retail card buttons without wholesale popups, delivery fields, checkout and failed-save recovery, wholesale enquiries, escaped listing data, hero timing and playback controls, popup session frequency, initialisation, catalogue filtering and sorting, delegated saved-item actions, independent form flows, enquiry persistence, escaped trade-desk content, producer search, and clearing data. The tests use a small DOM adapter; they do not replace browser layout checks. The local HTTP server returned the homepage successfully.
+Automated checks pass with `npm test`, covering direct product links, invalid IDs, page saving, retail quantities and totals, cart persistence and validation, retail card buttons without wholesale popups, delivery fields, checkout and failed-save recovery, wholesale enquiries, escaped listing data, hero timing and playback controls, popup session frequency, initialisation, catalogue filtering and sorting, delegated saved-item actions, independent form flows, enquiry persistence, inactive trade-desk navigation, escaped archived trade-desk content, account previews and password confirmation, producer search, and clearing data. The tests use a small DOM adapter; they do not replace browser layout checks. The local HTTP server returned the homepage successfully.
 
 The project owner viewed the prototype through VS Code Go Live on 24 November 2026. Automated browser interaction and mobile viewport checks have not been completed.

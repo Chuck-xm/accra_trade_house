@@ -208,14 +208,10 @@ await test("products link to dedicated pages and independent form modules still 
     element("#modal-content").innerHTML,
     /data-form="Product enquiry"/,
   );
-  for (const flow of [
-    "producer",
-    "stall",
-    "sourcing",
-    "contact",
-    "market",
-    "privacy",
-  ]) {
+  const beforeProducer = element("#modal-content").innerHTML;
+  click({ dataset: { modal: "producer" } });
+  assert.equal(element("#modal-content").innerHTML, beforeProducer);
+  for (const flow of ["stall", "sourcing", "contact", "market", "privacy"]) {
     click({ dataset: { modal: flow } });
     assert.match(element("#modal-content").innerHTML, /id="dialog-title"/);
   }
@@ -238,7 +234,7 @@ await test("product card cart buttons add one retail unit without opening the wh
   assert.equal(element("#modal-content").innerHTML, previousContent);
 });
 
-await test("form submission persists to the same storage key and appears in the trade desk", () => {
+await test("form submission persists while trade desk navigation remains inactive", () => {
   const form = {
     dataset: { form: "Product enquiry" },
     reportValidity: () => true,
@@ -255,11 +251,9 @@ await test("form submission persists to the same storage key and appears in the 
   });
   assert.equal(JSON.parse(memory.get("ath-records")).length, 1);
   assert.match(element("#modal-content").innerHTML, /has not been sent/);
+  const confirmation = element("#modal-content").innerHTML;
   click({ id: "success-desk" });
-  assert.match(
-    element("#modal-content").innerHTML,
-    /Single-origin dark chocolate/,
-  );
+  assert.equal(element("#modal-content").innerHTML, confirmation);
   state.records[0].data.product = "<script>sample</script>";
   tradeDesk();
   assert.doesNotMatch(element("#modal-content").innerHTML, /<script>/);
@@ -273,4 +267,28 @@ await test("producer search and clearing demo data update shared state across mo
   assert.deepEqual(state.records, []);
   assert.deepEqual(JSON.parse(memory.get("ath-records")), []);
   assert.equal(element("#saved-count").textContent, 0);
+});
+
+await test("mobile search toggle exposes its state and Escape collapses it", () => {
+  emit(".mobile-search-toggle", "click");
+  assert.equal(
+    element(".mobile-search-toggle").attributes["aria-expanded"],
+    "true",
+  );
+  assert.equal(
+    element(".mobile-search-toggle").attributes["aria-label"],
+    "Close search",
+  );
+  for (const callback of documentListeners.get("keydown") ?? [])
+    callback({ key: "Escape" });
+  assert.equal(
+    element(".mobile-search-toggle").attributes["aria-expanded"],
+    "false",
+  );
+  emit(".mobile-search-toggle", "click");
+  emit(".mobile-search-toggle", "click");
+  assert.equal(
+    element(".mobile-search-toggle").attributes["aria-expanded"],
+    "false",
+  );
 });

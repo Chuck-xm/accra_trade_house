@@ -1,9 +1,11 @@
 import { initIcons } from "./js/core/icons.js";
+import { initAccountAccess } from "./js/features/account-access.js";
 import { initModal } from "./js/core/modal.js";
 import { initNavigation } from "./js/features/navigation.js";
 import { initSavedProducts } from "./js/features/saved-products.js";
 import { updateSavedCount } from "./js/features/catalogue.js";
-import { initTradeDesk } from "./js/features/trade-desk.js";
+// Trade desk retained for future use.
+// import { initTradeDesk } from "./js/features/trade-desk.js";
 import { initPrivacy } from "./js/features/privacy.js";
 import { initFlows } from "./js/forms/index.js";
 import { initEnquiries } from "./js/forms/enquiry.js";
@@ -22,10 +24,11 @@ document.querySelector("#category-menu").innerHTML = categories
   .join("");
 initIcons();
 initModal();
+initAccountAccess();
 initNavigation();
 initSavedProducts();
 updateSavedCount();
-initTradeDesk();
+// initTradeDesk();
 initPrivacy();
 initFlows();
 initEnquiries();

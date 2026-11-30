@@ -32,9 +32,11 @@ export function initSubmissions() {
             This is a prototype submission. It has not been sent to the Trade
             House or a producer.
           </p>
+          <!-- Trade desk retained for future use.
           <button class="button dark" id="success-desk">
             View my trade desk
           </button>
+          -->
         </div>`,
     );
   });
