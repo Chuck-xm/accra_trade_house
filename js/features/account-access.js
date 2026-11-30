@@ -1,6 +1,32 @@
 import { showModal, closeModal, content } from "../core/modal.js";
 import { onAction } from "../core/events.js";
 
+function passwordField(name, label, create) {
+  return /* HTML */ ` <div class="auth-password-field">
+    <label for="auth-${name}">${label}</label>
+    <div class="auth-password-control">
+      <input
+        id="auth-${name}"
+        name="${name}"
+        type="password"
+        autocomplete="${create ? "new-password" : "current-password"}"
+        ${create ? 'minlength="8"' : ""}
+        required
+      />
+      <button
+        type="button"
+        class="password-toggle"
+        data-password-toggle
+        aria-controls="auth-${name}"
+        aria-label="Show ${label.toLowerCase()}"
+        aria-pressed="false"
+      >
+        <img src="assets/show%20password.png" alt="" width="22" height="22" />
+      </button>
+    </div>
+  </div>`;
+}
+
 export function showAccountAccess(mode = "signin") {
   const create = mode === "create";
   showModal(/* HTML */ `
@@ -25,15 +51,8 @@ export function showAccountAccess(mode = "signin") {
           placeholder="demo@example.com"
           required
       /></label>
-      <label
-        >Password<input
-          name="password"
-          type="password"
-          autocomplete="${create ? "new-password" : "current-password"}"
-          ${create ? 'minlength="8"' : ""}
-          required
-      /></label>
-      ${create ? '<label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required /></label>' : ""}
+      ${passwordField("password", "Password", create)}
+      ${create ? passwordField("confirmPassword", "Confirm password", true) : ""}
       <p class="form-note">
         Prototype preview. Use sample details. Accounts and sign-in are not
         connected yet; these details and passwords are not saved or sent.
@@ -56,6 +75,18 @@ export function showAccountAccess(mode = "signin") {
 export function initAccountAccess() {
   onAction("[data-auth]", (button) => showAccountAccess(button.dataset.auth));
   onAction("[data-auth-close]", closeModal);
+  onAction("[data-password-toggle]", (button) => {
+    const field = document.getElementById(button.getAttribute("aria-controls"));
+    const visible = field.type === "password";
+    field.type = visible ? "text" : "password";
+    button.setAttribute("aria-pressed", String(visible));
+    const label =
+      field.name === "confirmPassword" ? "confirm password" : "password";
+    button.setAttribute("aria-label", `${visible ? "Hide" : "Show"} ${label}`);
+    button.querySelector("img").src = visible
+      ? "assets/hidden%20password.png"
+      : "assets/show%20password.png";
+  });
   content.addEventListener("input", (event) => {
     const form = event.target.closest("[data-auth-form]");
     if (form?.dataset.authForm === "create")

@@ -21,9 +21,9 @@ function control() {
   };
 }
 
-test("hero rotates three banners every 7 seconds and supports playback controls", () => {
-  const slides = Array.from({ length: 3 }, control);
-  const selectors = Array.from({ length: 3 }, control);
+test("hero rotates four banners every 7 seconds and supports playback controls", () => {
+  const slides = Array.from({ length: 4 }, control);
+  const selectors = Array.from({ length: 4 }, control);
   const previous = control();
   const next = control();
   const controls = control();
@@ -69,7 +69,7 @@ test("hero rotates three banners every 7 seconds and supports playback controls"
     assert.equal(previous.hidden, false);
     assert.equal(next.hidden, false);
     previous.listeners.click();
-    assert.equal(active(), 2);
+    assert.equal(active(), 3);
     next.listeners.click();
     assert.equal(active(), 0);
     advance();
@@ -77,11 +77,13 @@ test("hero rotates three banners every 7 seconds and supports playback controls"
     advance();
     assert.equal(active(), 2);
     advance();
+    assert.equal(active(), 3);
+    advance();
     assert.equal(active(), 0);
     assert.equal(slides[1].attributes["aria-hidden"], "true");
-    selectors[2].listeners.click();
-    assert.equal(active(), 2);
-    assert.equal(selectors[2].attributes["aria-pressed"], "true");
+    selectors[3].listeners.click();
+    assert.equal(active(), 3);
+    assert.equal(selectors[3].attributes["aria-pressed"], "true");
     advance();
     assert.equal(active(), 0);
     root.listeners.mouseenter();
@@ -107,11 +109,11 @@ test("hero rotates three banners every 7 seconds and supports playback controls"
     doc.hidden = false;
     doc.listeners.visibilitychange();
     advance();
-    assert.equal(active(), 0);
+    assert.equal(active(), 3);
     reducedMotion = true;
     motion.listeners.change({ matches: true });
     advance();
-    assert.equal(active(), 0);
+    assert.equal(active(), 3);
     selectors[1].listeners.click();
     assert.equal(active(), 1);
   } finally {

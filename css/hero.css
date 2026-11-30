@@ -470,3 +470,14 @@
 .hero .button {
   font-family: "DM Sans", Arial, sans-serif;
 }
+
+/* Keep the supplied artwork's proportions on every screen size. */
+.hero-slide--banner {
+  aspect-ratio: 1536 / 450;
+}
+/* Display each supplied wide banner on compact screens as well. */
+@media (max-width: 850px) {
+  .hero-slide--banner .hero-artwork-link {
+    display: block;
+  }
+}

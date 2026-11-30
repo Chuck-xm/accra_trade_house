@@ -115,3 +115,53 @@ test("sign in clears sample credentials and explains that authentication is pend
     });
   assert.equal(modal.open, false);
 });
+
+test("password visibility toggles independently without changing credentials", () => {
+  const fields = new Map([
+    [
+      "auth-password",
+      { type: "password", name: "password", value: "sample-secret" },
+    ],
+    [
+      "auth-confirmPassword",
+      { type: "password", name: "confirmPassword", value: "sample-secret" },
+    ],
+  ]);
+  document.getElementById = (id) => fields.get(id);
+  function toggle(id) {
+    const attributes = { "aria-controls": id };
+    const image = {};
+    const button = {
+      getAttribute: (name) => attributes[name],
+      setAttribute: (name, value) => {
+        attributes[name] = value;
+      },
+      querySelector: () => image,
+    };
+    const click = () => {
+      for (const callback of clicks)
+        callback({
+          target: {
+            closest: (selector) =>
+              selector === "[data-password-toggle]" ? button : null,
+          },
+        });
+    };
+    return { attributes, image, click };
+  }
+  const password = toggle("auth-password");
+  password.click();
+  assert.equal(fields.get("auth-password").type, "text");
+  assert.equal(fields.get("auth-confirmPassword").type, "password");
+  assert.equal(password.attributes["aria-label"], "Hide password");
+  assert.equal(password.attributes["aria-pressed"], "true");
+  assert.equal(password.image.src, "assets/hidden%20password.png");
+  password.click();
+  assert.equal(fields.get("auth-password").type, "password");
+  assert.equal(fields.get("auth-password").value, "sample-secret");
+  assert.equal(password.image.src, "assets/show%20password.png");
+  const confirmation = toggle("auth-confirmPassword");
+  confirmation.click();
+  assert.equal(fields.get("auth-confirmPassword").type, "text");
+  assert.equal(confirmation.attributes["aria-label"], "Hide confirm password");
+});
