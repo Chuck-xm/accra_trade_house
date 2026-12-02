@@ -1,6 +1,15 @@
+import {
+  latestProduct,
+  purchaseError,
+  stockLimit,
+} from "../core/availability.js";
+import {
+  productImage,
+  loadPublishedProducts,
+} from "../core/catalogue-source.js";
 import { state } from "../core/state.js";
 import { cartLines, cartSubtotal } from "../core/cart.js";
-import { money, photo, escapeHTML as e } from "../core/utils.js";
+import { money, escapeHTML as e } from "../core/utils.js";
 import { onAction } from "../core/events.js";
 import { toast } from "../core/toast.js";
 import { productUrl } from "./product-details.js";
@@ -8,6 +17,8 @@ import { setCartQuantity, removeFromCart } from "./cart.js";
 import { placeRetailOrder } from "./retail-orders.js";
 
 export function renderCart() {
+  const currentProducts = loadPublishedProducts();
+  const currentProduct = (id) => currentProducts.find((p) => p.id === id);
   document.querySelector("#cart-success").hidden = true;
   const lines = cartLines(state.cart);
   document.querySelector("#cart-empty").hidden = lines.length > 0;
@@ -17,13 +28,14 @@ export function renderCart() {
       ({ product: p, quantity, totalCents }) =>
         /* HTML */ ` <article class="cart-line">
           <a href="${productUrl(p.id)}" class="cart-line-photo"
-            ><img src="${photo(p.image)}" alt="${e(p.name)}"
+            ><img src="${e(productImage(p))}" alt="${e(p.name)}"
           /></a>
           <div class="cart-line-information">
             <a class="cart-line-title" href="${productUrl(p.id)}"
               >${e(p.name)}</a
             >
             <p>${e(p.producer)}</p>
+            ${purchaseError(currentProduct(p.id), quantity) ? `<p class="stock-unavailable">${e(purchaseError(currentProduct(p.id), quantity))}</p>` : ""}
             <p>${money(p.price)} / ${e(p.unit)}</p>
             <div class="cart-line-controls">
               <div class="cart-quantity-control">
@@ -45,7 +57,7 @@ export function renderCart() {
                   type="number"
                   inputmode="numeric"
                   min="1"
-                  max="99"
+                  max="${stockLimit(currentProduct(p.id))}"
                   step="1"
                   value="${quantity}"
                 />
@@ -54,7 +66,7 @@ export function renderCart() {
                   data-cart-step="${p.id}"
                   data-step="1"
                   aria-label="Increase quantity of ${e(p.name)}"
-                  ${quantity === 99 ? "disabled" : ""}
+                  ${quantity >= stockLimit(currentProduct(p.id)) ? "disabled" : ""}
                 >
                   +
                 </button>
@@ -76,6 +88,16 @@ export function renderCart() {
   document.querySelector("#cart-subtotal").textContent = money(
     cartSubtotal(state.cart),
   );
+  const blocked = state.cart.some((line) =>
+    purchaseError(currentProduct(line.productId), line.quantity),
+  );
+  document.querySelector("#checkout-submit").disabled =
+    blocked || !lines.length;
+  const warning = document.querySelector("#cart-stock-warning");
+  warning.hidden = !blocked;
+  warning.textContent = blocked
+    ? "Some products are unavailable or exceed current stock. Remove them or adjust quantities before checking out."
+    : "";
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
   document.querySelector("#cart-item-summary").textContent =
     `${count} ${count === 1 ? "item" : "items"} · ${lines.length} ${lines.length === 1 ? "product" : "products"}`;
@@ -103,7 +125,10 @@ export function initCartPage() {
     if (!input) return;
     const id = Number(input.dataset.cartQuantity);
     if (!setCartQuantity(id, Number(input.value))) {
-      toast("Enter a whole quantity between 1 and 99.");
+      toast(
+        purchaseError(latestProduct(id), Number(input.value)) ||
+          "Enter a whole quantity between 1 and 99.",
+      );
       renderCart();
     }
     document.querySelector(`#cart-quantity-${id}`)?.focus();
@@ -122,6 +147,7 @@ export function initCartPage() {
     if (!checkout.reportValidity()) return;
     const result = placeRetailOrder(Object.fromEntries(new FormData(checkout)));
     if (!result.ok) {
+      renderCart();
       toast(result.error);
       return;
     }

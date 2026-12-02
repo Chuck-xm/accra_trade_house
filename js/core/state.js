@@ -1,4 +1,4 @@
-import { products } from "../data/catalogue.js";
+import { products } from "./catalogue-source.js";
 import { normalizeCart } from "./cart.js";
 import { storage } from "./storage.js";
 

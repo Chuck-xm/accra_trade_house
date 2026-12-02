@@ -1,9 +1,19 @@
+import { loadPublishedProducts } from "../core/catalogue-source.js";
+import { purchaseError } from "../core/availability.js";
 import { state } from "../core/state.js";
 import { storage } from "../core/storage.js";
 import { cartLines, cartSubtotal } from "../core/cart.js";
 import { clearCart } from "./cart.js";
 
 export function placeRetailOrder(details) {
+  const currentProducts = loadPublishedProducts();
+  for (const line of state.cart) {
+    const error = purchaseError(
+      currentProducts.find((p) => p.id === line.productId),
+      line.quantity,
+    );
+    if (error) return { ok: false, error };
+  }
   const lines = cartLines(state.cart);
   if (!lines.length)
     return {

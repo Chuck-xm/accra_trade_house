@@ -1,4 +1,5 @@
-import { categories, products } from "../data/catalogue.js";
+import { categories } from "../data/catalogue.js";
+import { products } from "../core/catalogue-source.js";
 import { state } from "../core/state.js";
 import { photo } from "../core/utils.js";
 import { productCard } from "../components/product-card.js";

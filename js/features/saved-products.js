@@ -1,7 +1,8 @@
-import { products } from "../data/catalogue.js";
+import { productImage } from "../core/catalogue-source.js";
+import { products } from "../core/catalogue-source.js";
 import { state } from "../core/state.js";
 import { storage } from "../core/storage.js";
-import { photo, money } from "../core/utils.js";
+import { money, escapeHTML as e } from "../core/utils.js";
 import { showModal } from "../core/modal.js";
 import { toast } from "../core/toast.js";
 import { onAction } from "../core/events.js";
@@ -23,17 +24,17 @@ export function savedList() {
             .map(
               (p) =>
                 /* HTML */ `<div class="saved-row">
-                  <img src="${photo(p.image)}" alt="${p.name}" />
+                  <img src="${e(productImage(p))}" alt="${e(p.name)}" />
                   <div>
-                    <strong>${p.name}</strong>
-                    <p>${p.producer} · ${money(p.price)}</p>
+                    <strong>${e(p.name)}</strong>
+                    <p>${e(p.producer)} · ${money(p.price)}</p>
                     <a class="saved-product-link" href="${productUrl(p.id)}"
                       >View product</a
                     >
                   </div>
                   <button
                     data-remove-save="${p.id}"
-                    aria-label="Remove ${p.name}"
+                    aria-label="Remove ${e(p.name)}"
                   >
                     Remove
                   </button>

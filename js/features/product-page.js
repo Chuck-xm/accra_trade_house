@@ -1,6 +1,9 @@
-import { categories, products } from "../data/catalogue.js";
+import { outOfStock, stockLimit } from "../core/availability.js";
+import { productImage } from "../core/catalogue-source.js";
+import { categories } from "../data/catalogue.js";
+import { products } from "../core/catalogue-source.js";
 import { icon } from "../core/icons.js";
-import { photo, money, escapeHTML as e } from "../core/utils.js";
+import { money, escapeHTML as e } from "../core/utils.js";
 import { state } from "../core/state.js";
 import { productCard } from "../components/product-card.js";
 import { productFromSearch } from "./product-details.js";
@@ -46,13 +49,13 @@ export function productPageMarkup(p) {
       <figure class="product-gallery">
         <a
           class="product-image-stage"
-          href="${photo(p.image)}"
+          href="${e(productImage(p))}"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Open full-size image of ${e(p.name)} (opens in a new tab)"
         >
           <img
-            src="${photo(p.image)}"
+            src="${e(productImage(p))}"
             alt="${e(p.name)}"
             width="800"
             height="800"
@@ -61,7 +64,10 @@ export function productPageMarkup(p) {
         </a>
         <figcaption>
           Illustrative product photography
-          <a href="${photo(p.image)}" target="_blank" rel="noopener noreferrer"
+          <a
+            href="${e(productImage(p))}"
+            target="_blank"
+            rel="noopener noreferrer"
             >View full size <span aria-hidden="true">↗</span
             ><span class="sr-only"> (opens in a new tab)</span></a
           >
@@ -94,6 +100,7 @@ export function productPageMarkup(p) {
             <dd>${e(p.unit)}</dd>
           </div>
         </dl>
+        ${outOfStock(p) ? '<p class="stock-unavailable" role="status">Out of stock — currently unavailable for retail purchase.</p>' : ""}
         <div class="product-retail-order">
           <label for="retail-quantity"
             >Retail quantity <small>Buy from 1 ${e(p.unit)}</small></label
@@ -103,15 +110,21 @@ export function productPageMarkup(p) {
             data-retail-quantity="${p.id}"
             type="number"
             min="1"
-            max="99"
+            max="${stockLimit(p)}"
+            ${outOfStock(p) ? "disabled" : ""}
             step="1"
             inputmode="numeric"
             value="1"
           />
         </div>
         <div class="product-primary-actions">
-          <button class="button dark" type="button" data-add-cart="${p.id}">
-            ${icon("bag")} Add to cart
+          <button
+            class="button dark"
+            type="button"
+            data-add-cart="${p.id}"
+            ${outOfStock(p) ? "disabled" : ""}
+          >
+            ${icon("bag")} ${outOfStock(p) ? "Out of stock" : "Add to cart"}
           </button>
           <a class="button outline" href="cart.html">View cart</a>
         </div>

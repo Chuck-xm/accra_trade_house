@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/Accra%20Trade%20house_favicon.svg"
+    />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b3823" />
@@ -111,8 +116,7 @@
             <span data-icon="menu"></span> Shop by category
             <span class="chevron">⌄</span></button
           ><a href="index.html#collections">Discover products</a
-          ><button data-modal="market">
-            Friday Market</button
+          ><button data-modal="market">Friday Market</button
           ><a href="index.html#global">About GEPA</a
           ><!-- Producer applications temporarily disabled; retained for later.
 <button class="nav-producer" data-modal="producer">
@@ -216,7 +220,15 @@
               this browser only. No payment is collected and nothing is sent to
               ATH.
             </p>
-            <button class="button dark" type="submit">Save demo order</button>
+            <p
+              id="cart-stock-warning"
+              class="stock-unavailable"
+              role="status"
+              hidden
+            ></p>
+            <button class="button dark" type="submit" id="checkout-submit">
+              Save demo order
+            </button>
           </form>
         </aside>
       </div>
@@ -271,7 +283,7 @@
             Ground floor, African Trade House<br />
             Cruickshank Road, West Ridge
           </p>
-          <p>Phone: To be confirmed</p>
+          <p>Contact: <a href="tel:+233302740909">+233-302740909</a></p>
         </div>
         <!-- Come say hello section retained for later.
         <div>

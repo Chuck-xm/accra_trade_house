@@ -1,4 +1,5 @@
-import { products } from "../data/catalogue.js";
+import { latestProduct, purchaseError } from "../core/availability.js";
+import { products } from "../core/catalogue-source.js";
 import { state } from "../core/state.js";
 import { storage } from "../core/storage.js";
 import { validQuantity, MAX_RETAIL_QUANTITY } from "../core/cart.js";
@@ -20,6 +21,11 @@ export function addToCart(productId, quantity = 1) {
   if (!products.some((p) => p.id === productId) || !validQuantity(quantity))
     return { ok: false };
   const existing = state.cart.find((line) => line.productId === productId);
+  const error = purchaseError(
+    latestProduct(productId),
+    (existing?.quantity ?? 0) + quantity,
+  );
+  if (error) return { ok: false, error };
   if ((existing?.quantity ?? 0) + quantity > MAX_RETAIL_QUANTITY)
     return { ok: false };
   if (existing) existing.quantity += quantity;
@@ -29,6 +35,7 @@ export function addToCart(productId, quantity = 1) {
 export function setCartQuantity(productId, quantity) {
   const line = state.cart.find((item) => item.productId === productId);
   if (!line || !validQuantity(quantity)) return false;
+  if (purchaseError(latestProduct(productId), quantity)) return false;
   line.quantity = quantity;
   saveCart();
   return true;
@@ -50,7 +57,8 @@ export function initCart() {
     const result = addToCart(id, quantity);
     if (!result.ok) {
       toast(
-        `Choose a whole quantity from 1 to ${MAX_RETAIL_QUANTITY}. Your cart can hold up to ${MAX_RETAIL_QUANTITY} of each product.`,
+        result.error ??
+          `Choose a whole quantity from 1 to ${MAX_RETAIL_QUANTITY}. Your cart can hold up to ${MAX_RETAIL_QUANTITY} of each product.`,
       );
       return;
     }

@@ -1,4 +1,4 @@
-import { products } from "../data/catalogue.js";
+import { products } from "../core/catalogue-source.js";
 
 export const productUrl = (id) => `product.html?id=${encodeURIComponent(id)}`;
 
