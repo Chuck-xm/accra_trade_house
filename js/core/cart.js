@@ -1,4 +1,4 @@
-import { products } from "../data/catalogue.js";
+import { loadPublishedProducts, products } from "./catalogue-source.js";
 
 export const MAX_RETAIL_QUANTITY = 99;
 export const validQuantity = (value) =>
@@ -31,8 +31,11 @@ export function normalizeCart(value) {
 }
 
 export function cartLines(cart) {
+  const currentProducts = loadPublishedProducts();
   return normalizeCart(cart).map((line) => {
-    const product = products.find((p) => p.id === line.productId);
+    const product =
+      currentProducts.find((p) => p.id === line.productId) ??
+      products.find((p) => p.id === line.productId);
     return {
       ...line,
       product,

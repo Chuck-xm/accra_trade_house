@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/Accra%20Trade%20house_favicon.svg"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Products · ATH Administration</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="sidebar" aria-label="Administration">
+      <a
+        class="admin-brand"
+        href="admin.html"
+        aria-label="ATH administration home"
+      >
+        <img
+          src="assets/accra%20trade%20house.png"
+          alt="Accra Trade House"
+          width="1489"
+          height="692"
+        />
+      </a>
+      <div class="workspace-label">MANAGEMENT CONSOLE</div>
+      <nav class="admin-nav" aria-label="Main navigation">
+        <a href="#overview" data-view="overview"
+          ><span data-icon="globe"></span>Overview</a
+        >
+        <div class="nav-label">MARKETPLACE</div>
+        <a href="#products" data-view="products"
+          ><span data-icon="box"></span>Products
+          <span class="nav-count" id="product-count"></span
+        ></a>
+        <a href="#orders" data-view="orders"
+          ><span data-icon="bag"></span>Retail orders</a
+        >
+        <a href="#enquiries" data-view="enquiries"
+          ><span data-icon="people"></span>Enquiries</a
+        >
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="store-link" href="index.html"
+          ><span data-icon="globe"></span>View marketplace
+          <span aria-hidden="true">↗</span></a
+        >
+        <div class="staff-profile">
+          <span class="avatar">ATH</span>
+          <div>
+            <strong>Management workspace</strong><small>Local prototype</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="admin-workspace">
+      <header class="topbar">
+        <div class="breadcrumb">
+          Accra Trade House <span>/</span>
+          <strong id="breadcrumb">Products</strong>
+        </div>
+        <span class="preview-label"><i></i> Prototype</span>
+      </header>
+      <main id="main" tabindex="-1">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR TRADE HOUSE, AT A GLANCE</p>
+            <h1 id="page-title" tabindex="-1">Products</h1>
+            <p id="page-description">
+              A home for every product. Keep your catalogue in order.
+            </p>
+          </div>
+          <div class="page-actions" id="page-actions"></div>
+        </div>
+        <div class="prototype-note">
+          <span data-icon="badge"></span>
+          <p>
+            <strong>Preview workspace.</strong> Sample catalogue and stock.
+            Products marked For sale appear on the local marketplace after a
+            refresh in this browser. Staff access will be secured with Django.
+          </p>
+        </div>
+        <section
+          id="summary"
+          class="summary-grid"
+          aria-label="Catalogue summary"
+        ></section>
+        <section id="view-content" aria-label="Workspace content"></section>
+        <footer class="admin-footer">
+          <span
+            >Accra Trade House <span aria-hidden="true">·</span> Management
+            console</span
+          ><span>Made in Ghana. Managed with care.</span>
+        </footer>
+      </main>
+    </div>
+    <dialog id="admin-dialog" aria-labelledby="admin-dialog-title">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">CATALOGUE MANAGEMENT</p>
+          <h2 id="admin-dialog-title">Add product</h2>
+        </div>
+        <button
+          type="button"
+          class="icon-button"
+          id="dialog-close"
+          aria-label="Close dialog"
+        >
+          ×
+        </button>
+      </div>
+      <div id="dialog-content"></div>
+    </dialog>
+    <div id="admin-toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="js/admin/app.js"></script>
+  </body>
+</html>

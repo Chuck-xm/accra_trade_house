@@ -20,6 +20,7 @@ Alternatively, open `index.html` with VS Code's Live Server extension using **Go
 - Search by product, producer, category, or region; category filtering; price/name sorting; load more products.
 - Dedicated product preview pages (`product.html?id=1`), saved products, retail cart actions, wholesale quote requests, and prototype account access forms. Product previews support direct links and refresh, with an explicit recovery screen for missing or invalid product IDs. Enquiry forms remain dialogs.
 - Create an account and Sign in buttons open separate preview forms. Password confirmation is validated, but credentials are never saved or sent. The trade desk entry points and initialisation are commented out, with the feature code retained for later.
+- Products with zero admin stock display Out of stock on the marketplace and product page; retail purchase controls are disabled. Cart quantities cannot exceed known stock. Add-to-cart and checkout re-read local stock, block unavailable or over-stock items, and retain the cart for correction. These prototype checks do not reserve inventory; Django must validate and reserve stock atomically for real orders.
 - Retail cart (`cart.html`) with quantities from one product unit, line totals, a product subtotal, removal controls, and local persistence under `ath-cart`. The prototype accepts 1–99 of each product; wholesale minimums do not apply to retail orders.
 - Demo checkout saves a retail order and its item/price snapshot under `ath-records`, then clears the cart. Choose pickup or request delivery arrangements. No payment or live order is sent; delivery charges and applicable fees are not calculated.
 - Sourcing briefs, visit requests, and Friday Market stall applications. Become a producer buttons and the application flow registration are commented out; the form module is retained for later.
@@ -28,6 +29,22 @@ Alternatively, open `index.html` with VS Code's Live Server extension using **Go
 - Local persistence, validation, empty states, and a control to clear demo data under privacy information.
 
 All products, producer businesses, prices, and profiles are illustrative. Requests remain in this browser under `ath-records`; saved product IDs use `ath-saved`. No orders, requests, emails, subscriptions, payments, authentication, or stock checks are sent to a backend. Use sample contact details during review. Calendar and market dates need staff confirmation.
+
+## Admin dashboard prototype
+
+Open `admin.html` with Go Live, or visit `/admin.html` on the same local server as the marketplace. The dashboard starts on Products, with separate Overview, Retail orders, and Enquiries views.
+
+- Search, category/status/stock filters, sorting by name, price, stock or date added (newest/oldest first), and eight products per page. New products record their creation date, which edits preserve. Earlier records without a timestamp sort before dated additions, using their original ID order rather than invented dates. CSV export uses the filtered results.
+- Add or edit a product, price, sample stock, product photo, and sale status. Upload JPG, PNG, or WebP photos up to 5 MB, preview them, or remove/replace them. Photos are resized to at most 1200 px and saved with the local admin record; a reference image remains as fallback. Browser storage is limited; Django will store uploaded media properly. Use For sale to show a product, Not for sale to hide it temporarily, or Discontinued to retain a product no longer offered. Stock is tracked separately.
+- Overview shows catalogue totals and sample stock alerts. Initial stock quantities are illustrative, not real inventory.
+- Orders and enquiries read `ath-records` from the storefront in the same browser and origin. Use Refresh records after submitting a demo order or enquiry; changes in another tab are also picked up. No fabricated orders or revenue are shown.
+- Review submissions and mark them New, In review, or Closed. Review status does not send a message, charge a payment, or fulfil an order.
+
+This is an unprotected local UI preview, not a production staff portal. Product edits are stored under `ath-admin-products`; review statuses use `ath-admin-record-status`. A temporary JavaScript bridge now displays admin products marked For sale on the local marketplace, product pages, saved lists and cart, including uploaded photos and edited prices. Not for sale and Discontinued listings are hidden. Stored status codes remain compatible with the earlier prototype. Refresh customer pages after saving. Admin and customer pages must use the same browser and origin (including hostname and port). If no valid admin catalogue exists, the sample catalogue is used. Django must add staff authentication, role permissions, validated APIs, audit history, and shared inventory before deployment. There is deliberately no link to the admin preview in the customer navigation.
+
+**Temporary Django handover section:** `js/core/catalogue-source.js` is marked `BEGIN TEMPORARY CATALOGUE BRIDGE` / `END TEMPORARY CATALOGUE BRIDGE`. Replace its `products` and `productImage` exports with Django catalogue and media data, then remove the local admin storage dependency. Public consumers import from that module so the replacement has one integration point. Stock and prices still require server-side verification before real orders.
+
+The admin stays modular: `admin.html` for structure, `css/admin.css` for its independent styles, `js/admin/app.js` for page interactions, `store.js` for data and persistence, `products.js` for catalogue views, and `records.js` for order/enquiry views. No new packages are required.
 
 ## Files and Django handover
 
@@ -66,6 +83,6 @@ Fonts are DM Sans and Manrope, with Fraunces for hero headlines, from Google Fon
 
 ## Verification
 
-Automated checks pass with `npm test`, covering direct product links, invalid IDs, page saving, retail quantities and totals, cart persistence and validation, retail card buttons without wholesale popups, delivery fields, checkout and failed-save recovery, wholesale enquiries, escaped listing data, hero timing and playback controls, popup session frequency, initialisation, catalogue filtering and sorting, delegated saved-item actions, independent form flows, enquiry persistence, inactive trade-desk navigation, escaped archived trade-desk content, account previews and password confirmation, producer search, and clearing data. The tests use a small DOM adapter; they do not replace browser layout checks. The local HTTP server returned the homepage successfully.
+Automated checks pass with `npm test`, covering direct product links, invalid IDs, page saving, retail quantities and totals, cart persistence and validation, retail card buttons without wholesale popups, delivery fields, checkout and failed-save recovery, wholesale enquiries, escaped listing data, hero timing and playback controls, popup session frequency, initialisation, catalogue filtering and sorting, delegated saved-item actions, independent form flows, enquiry persistence, inactive trade-desk navigation, escaped archived trade-desk content, account previews and password confirmation, producer search, and clearing data. Admin checks also cover isolated product persistence, validation and failed saves, 500-product pagination, escaped table content, CSV formula protection, navigation, product editing, and order review without changing original order records. The tests use a small DOM adapter; they do not replace browser layout checks. The local HTTP server returned the homepage successfully.
 
 The project owner viewed the prototype through VS Code Go Live on 24 November 2026. Automated browser interaction and mobile viewport checks have not been completed.

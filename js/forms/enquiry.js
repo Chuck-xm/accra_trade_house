@@ -1,4 +1,5 @@
-import { products } from "../data/catalogue.js";
+import { escapeHTML as e } from "../core/utils.js";
+import { products } from "../core/catalogue-source.js";
 import { showModal } from "../core/modal.js";
 import { onAction } from "../core/events.js";
 import { input, textarea, formShell } from "./fields.js";
@@ -7,10 +8,10 @@ export function enquiry(id) {
   if (!p) return;
   showModal(
     formShell(
-      `Let’s talk ${p.name.toLowerCase()}.`,
-      `Your enquiry for ${p.producer}. Tell us what you have in mind.`,
+      `Let’s talk ${e(p.name.toLowerCase())}.`,
+      `Your enquiry for ${e(p.producer)}. Tell us what you have in mind.`,
       "Product enquiry",
-      /* HTML */ `<input type="hidden" name="product" value="${p.name}" />
+      /* HTML */ `<input type="hidden" name="product" value="${e(p.name)}" />
         <div class="form-row">
           ${input("Your name", "name", "text", "e.g. Ama Mensah")}${input("Email address", "email", "email", "you@example.com")}
         </div>
