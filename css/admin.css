@@ -17,7 +17,8 @@ a {
 }
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
 }
 button,
@@ -48,7 +49,8 @@ button:disabled {
   cursor: default;
 }
 input,
-select {
+select,
+textarea {
   min-height: 42px;
   border: 1px solid var(--line);
   padding: 9px 12px;
@@ -735,9 +737,14 @@ dialog::backdrop {
   font-weight: 550;
 }
 .admin-form input,
-.admin-form select {
+.admin-form select,
+.admin-form textarea {
   width: 100%;
   font-size: 14px;
+}
+.admin-form textarea {
+  resize: vertical;
+  line-height: 1.5;
 }
 .form-columns {
   display: grid;

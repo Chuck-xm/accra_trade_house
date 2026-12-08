@@ -45,7 +45,7 @@ export function renderCategories() {
 export function filteredProducts() {
   let list = products.filter(
     (p) =>
-      (state.activeCategory === "All products" ||
+      (state.query || state.activeCategory === "All products" ||
         p.category === state.activeCategory) &&
       `${p.name} ${p.producer} ${p.category} ${p.region}`
         .toLowerCase()
@@ -86,6 +86,8 @@ export function renderProducts() {
   updateSavedCount();
 }
 export function selectCategory(name) {
+  state.query = "";
+  document.querySelector("#search").value = "";
   state.activeCategory = name;
   state.limit = 8;
   closeCategoryMenu();
@@ -95,6 +97,7 @@ export function selectCategory(name) {
 
 export function searchProducts(value) {
   state.query = value.trim().toLowerCase();
+  if (state.query) state.activeCategory = "All products";
   state.limit = 8;
   renderProducts();
 }
@@ -110,9 +113,7 @@ export function initCatalogue() {
     selectCategory(target.dataset.category),
   );
   onAction("[data-filter]", (target) => {
-    state.activeCategory = target.dataset.filter;
-    state.limit = 8;
-    renderProducts();
+    selectCategory(target.dataset.filter);
   });
   onAction("#reset-filters", resetFilters);
   document.querySelector(".search").addEventListener("submit", (event) => {
@@ -139,6 +140,7 @@ export function initCatalogue() {
   if (categories.some((item) => item.name === category))
     state.activeCategory = category;
   state.query = (params.get("q") ?? "").trim().toLowerCase();
+  if (state.query) state.activeCategory = "All products";
   document.querySelector("#search").value = params.get("q") ?? "";
   renderCategories();
   renderProducts();

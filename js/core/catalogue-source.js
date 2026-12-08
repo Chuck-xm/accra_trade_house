@@ -23,13 +23,15 @@ export function loadPublishedProducts() {
         throw new Error("Invalid product ID");
       ids.add(item.id);
       const original = sampleProducts.find((p) => p.id === item.id);
+      const validated = validateProduct(item);
       return {
-        description:
-          "Explore this Made-in-Ghana product. Contact the Trade House for specifications and wholesale details.",
         region: "Origin to be confirmed",
         moq: "Contact ATH for wholesale quantities",
         ...original,
-        ...validateProduct(item),
+        ...validated,
+        description:
+          validated.description ||
+          "Explore this Made-in-Ghana product. Contact the Trade House for specifications and wholesale details.",
         id: item.id,
       };
     });

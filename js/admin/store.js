@@ -24,6 +24,11 @@ export function validateProduct(input) {
     name: String(input.name ?? "")
       .trim()
       .slice(0, 160),
+    description: String(
+      input.description ?? catalogue.find((p) => p.id === input.id)?.description ?? "",
+    )
+      .trim()
+      .slice(0, 5000),
     producer: String(input.producer ?? "")
       .trim()
       .slice(0, 160),
