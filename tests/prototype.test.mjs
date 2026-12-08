@@ -170,6 +170,16 @@ await test("search, category, sorting, empty results, and load more stay connect
   click({ id: "reset-filters" });
   click({ dataset: { category: "Home & Craft" } });
   assert.equal(catalogue.filteredProducts().length, 2);
+  click({ dataset: { filter: "Textiles & Fashion" } });
+  element("#search").value = "basket";
+  emit("#search", "input", { target: { value: "basket" } });
+  assert.equal(state.activeCategory, "All products");
+  assert.ok(catalogue.filteredProducts().some((p) => /basket/i.test(p.name)));
+  assert.doesNotMatch(element("#product-grid").innerHTML, /No discoveries just yet/);
+  click({ dataset: { filter: "Home & Craft" } });
+  assert.equal(state.query, "");
+  assert.equal(element("#search").value, "");
+  assert.equal(catalogue.filteredProducts().length, 2);
   catalogue.resetFilters();
   element("#sort").value = "price-low";
   emit("#sort", "change");

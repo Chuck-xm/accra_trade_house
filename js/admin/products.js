@@ -89,6 +89,7 @@ export function productForm(p = {}) {
   return `<form id="product-form" class="admin-form">
     <p class="dialog-description">${p.id ? "Update this product in the local admin catalogue." : "Add a product to the local admin catalogue."} Products marked For sale appear on the local marketplace after a refresh in this browser.</p>
     <label>Product name<input name="name" value="${e(p.name ?? "")}" maxlength="160" required /></label>
+    <label>Product description<textarea name="description" rows="4" maxlength="5000" placeholder="Describe the product, its materials or ingredients, and what makes it special.">${e(p.description ?? "")}</textarea></label>
     <label>Producer<input name="producer" value="${e(p.producer ?? "")}" maxlength="160" required /></label>
     <label>Category<select name="category" required>${options(
       categories.map((c) => c.name),
